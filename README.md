@@ -14,4 +14,4 @@ Needs Node 22.23.4 or newer.
 - `src/scripts/models.js`: the 3D furniture, built in code
 - `src/scripts/stage.js`: podium, ring sweep, neon lines
 - `src/scripts/scenes.js`: hero, furniture and planner set-ups
-- `astro.config.mjs`: set `site` to the real domain before launch
+- Live at https://furnishing-solutions.vercel.app; every push to `main` redeploys it. After adding a custom domain in Vercel, redeploy so the site URLs follow it
