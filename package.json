@@ -1,0 +1,17 @@
+{
+  "name": "furnishing-solutions",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "share": "astro build && node scripts/share.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/alexandria": "^6.0.1",
+    "astro": "^7.5.3",
+    "gsap": "^3.15.1",
+    "three": "^0.188.0"
+  }
+}

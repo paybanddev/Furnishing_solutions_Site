@@ -1,0 +1,115 @@
+---
+import '../styles/site.css';
+import latin from '@fontsource-variable/alexandria/files/alexandria-latin-wght-normal.woff2?url';
+import arabic from '@fontsource-variable/alexandria/files/alexandria-arabic-wght-normal.woff2?url';
+import Logo from '../components/Logo.astro';
+import { t as all, contact as c, partners } from '../data/content.js';
+const { lang } = Astro.props;
+const t = all[lang];
+const url = (p) => new URL(p, Astro.site).href;
+const wa = (m) => `https://wa.me/${c.wa}?text=${encodeURIComponent(m)}`;
+const general = wa(`${t.msg.hello} ${t.msg.buy} ${t.msg.general}.`);
+const ld = { '@context': 'https://schema.org', '@type': 'LocalBusiness', name: 'Furnishing Solutions', description: t.desc, url: url('/'), telephone: c.phone, email: c.email, sameAs: [c.instagram], address: { '@type': 'PostalAddress', streetAddress: '34 El Banafseg 7, El Sadat Axis, First Settlement', addressLocality: 'New Cairo', addressCountry: 'EG' } };
+const sizes = { b: [2, 4, 6, 8], d: [120, 140, 180, 200] };
+---
+<!doctype html>
+<html lang={lang} dir={t.dir} data-mode="buy">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{t.title}</title><meta name="description" content={t.desc} />
+  <link rel="canonical" href={url(lang === 'en' ? '/' : '/ar/')} />
+  <link rel="alternate" hreflang="en" href={url('/')} /><link rel="alternate" hreflang="ar" href={url('/ar/')} /><link rel="alternate" hreflang="x-default" href={url('/')} />
+  <meta property="og:title" content={t.title} /><meta property="og:description" content={t.desc} /><meta property="og:type" content="website" /><meta property="og:image" content={url('/og.png')} /><meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0A1726" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href={lang === 'ar' ? arabic : latin} />
+  <style is:inline set:html={`@font-face{font-family:Alexandria;src:url(${latin}) format('woff2');font-weight:100 900;font-display:swap}@font-face{font-family:Alexandria;src:url(${arabic}) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+600-6FF,U+750-77F,U+FB50-FDFF,U+FE70-FEFF}`}></style>
+  <script is:inline>try{var m=localStorage.getItem('fs-mode');if(m==='buy'||m==='rent')document.documentElement.dataset.mode=m}catch(e){}document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
+</head>
+<body>
+  <a class="skip" href="#main">{t.skip}</a>
+  <header class="bar">
+    <a class="brand" href="#top" aria-label="Furnishing Solutions"><Logo /><span lang="en" dir="ltr"><b>Furnishing</b><b>Solutions</b></span></a>
+    <nav aria-label={lang === 'ar' ? 'القائمة' : 'Main'}>{t.nav.map(([h, l]) => <a href={h}>{l}</a>)}</nav>
+    <div class="switch invite" role="group" aria-label={t.modeLabel}>
+      <i aria-hidden="true"></i>
+      <button type="button" data-set="buy" aria-pressed="true">{t.buy}</button>
+      <button type="button" data-set="rent" aria-pressed="false">{t.rent}</button>
+      <span class="hint" aria-hidden="true">{t.hint}<svg viewBox="0 0 84 84"><path pathLength="1" d="M4 74C40 78 66 56 68 10"/><path pathLength="1" d="M50 27 68 8l14 22"/></svg></span>
+    </div>
+    <a class="lang" href={t.other} lang={t.otherLang} hreflang={t.otherLang}>{t.otherLabel}</a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="stage" data-stage="hero"><span class="tag" aria-hidden="true"></span></div>
+      <div class="hero-copy">
+        <h1>
+          <span class="line"><button type="button" class="word" data-set={t.h1[0][0]}>{t.h1[0][1]}</button>{t.h1[1]}</span>
+          <span class="line"><button type="button" class="word" data-set={t.h1[2][0]}>{t.h1[2][1]}</button>{t.h1[3]}</span>
+        </h1>
+        <div class="lead"><p data-for="rent">{t.lead.rent}</p><p data-for="buy">{t.lead.buy}</p></div>
+        <div class="acts"><a class="btn glow" data-wa="general" href={general}>{t.ask}</a><a class="link" href="#pieces">{t.see}</a></div>
+      </div>
+    </section>
+
+    <section class="pieces" id="pieces">
+      <div class="head"><h2>{t.piecesTitle}</h2><p>{t.piecesLead}</p></div>
+      <div class="pieces-grid">
+        <div class="stage-wrap"><div class="stage" data-stage="pieces"></div>
+          <a class="ask" data-wa="piece" href={wa(`${t.msg.hello} ${t.msg.buy}: ${t.pieces[0][1]}.`)}>{t.askAbout} <bdi>{t.pieces[0][1]}</bdi></a></div>
+        <ul class="rows">{t.pieces.map(([id, name, kind, text], i) => (
+          <li><button type="button" class="row glow" data-piece={id} data-name={name} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <span class="row-name"><bdi>{name}</bdi></span><span class="row-kind">{kind}</span><span class="row-text">{text}</span>
+          </button></li>))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="planner" id="planner">
+      <div class="head"><h2>{t.planTitle}</h2><p>{t.planLead}</p></div>
+      <div class="stage" data-stage="planner"><span class="tag" aria-hidden="true"></span></div>
+      <div class="plan-ui">
+        {['b', 'd'].map((k) => (
+          <div class="pick" role="group" aria-label={k === 'b' ? t.team : t.desk}>
+            <p>{k === 'b' ? t.team : t.desk} <span>({k === 'b' ? t.teamUnit : t.deskUnit})</span></p>
+            <div>{sizes[k].map((n) => <button type="button" class="num glow" data-plan={k + n} data-note={t.notes[k + n]} data-msg={k === 'b' ? `${t.msg.beech} ${n}` : `${t.msg.desk} ${n} ${t.deskUnit}`} aria-pressed={k + n === 'b4' ? 'true' : 'false'}>{n}</button>)}</div>
+          </div>))}
+        <div class="plan-out"><p aria-live="polite" data-note-out>{t.notes.b4}</p>
+          <a class="btn glow" data-wa="plan" href={wa(`${t.msg.hello} ${t.msg.buy} ${t.msg.beech} 4.`)}>{t.send}</a></div>
+      </div>
+    </section>
+
+    <section class="included" id="included">
+      <div class="head"><h2>{t.incTitle}</h2><p>{t.incLead}</p></div>
+      <div class="cabinet">{t.inc.map(([h, p], i) => (
+        <div class={`drawer${i === 0 ? ' open' : ''}`}>
+          <button type="button" class="front glow" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`d${i}`}><span>{h}</span><i class="handle" aria-hidden="true"></i></button>
+          <div class="inside" id={`d${i}`}><p>{p}</p></div>
+        </div>))}
+      </div>
+    </section>
+
+    <section class="partners" id="partners">
+      <h2>{t.parTitle}</h2>
+      <div class="ribbon" lang="en" dir="ltr"><div class="track">
+        {[false, true].map((copy) => <ul aria-hidden={copy ? 'true' : undefined}>{partners.map((p) => <li class="glow">{p}</li>)}</ul>)}
+      </div></div>
+      <button type="button" class="pause" aria-label={t.pause} aria-pressed="false"></button>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>{t.conTitle}</h2>
+      <div class="ways">
+        <a href={general} data-wa="general"><span>{t.whatsapp}</span><bdi>{c.waShow}</bdi></a>
+        <a href={`tel:${c.phone}`}><span>{t.call}</span><bdi>{c.phoneShow}</bdi></a>
+        <a href={`mailto:${c.email}`}><span>{t.email}</span><bdi>{c.email}</bdi></a>
+        <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('34 البنفسج 7 محور السادات القاهرة الجديدة')}`}><span>{t.visit}</span><em>{t.address}</em></a>
+      </div>
+    </section>
+  </main>
+  <footer><Logo /><p>{t.taxLabel} <bdi>{c.tax}</bdi></p><a href={c.instagram}>Instagram</a><a href="#top">{t.top}</a></footer>
+  <script type="application/json" id="i18n" is:inline set:html={JSON.stringify({ msg: t.msg, wa: c.wa, tags: t.tags, ask: t.askAbout, cm: t.deskUnit })}></script>
+  <script>import '../scripts/main.js';</script>
+</body>
+</html>
